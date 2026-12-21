@@ -1,0 +1,9 @@
+{
+  "name": "Simulado DETRAN — Banco Nacional Oficial",
+  "short_name": "Simulado DETRAN",
+  "description": "Simulado oficial do DETRAN (30 questões, 60 minutos, meta 70%) com justificativa de erros e histórico de evolução.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#2563eb"
+}

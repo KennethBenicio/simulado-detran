@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado DETRAN — Banco Nacional Oficial (CNH do Brasil)</title>
+  <meta name="description" content="Simulado oficial de preparação para a prova teórica do DETRAN (30 questões, 60 minutos, meta 70%) com justificativa de erros e histórico de evolução." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="mainHeader">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Voltar ao início">
+        <div class="brand-badge">CNH</div>
+        <div>
+          <h1 class="brand-title">Simulado DETRAN</h1>
+          <p class="brand-sub">Banco Nacional Oficial • 1.500 Questões</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <button class="nav-tab active" data-view="home">Simular &amp; Treinar</button>
+        <button class="nav-tab" data-view="stats">Evolução &amp; Áreas</button>
+        <button class="nav-tab" data-view="history">Histórico</button>
+        <button class="nav-tab" data-view="signs">Placas (146)</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" title="Alternar tema claro/escuro" aria-label="Alternar tema">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: HOME / SIMULADO & TREINO -->
+    <section id="view-home" class="view active">
+      <!-- Banner de prova em andamento (se existir) -->
+      <div id="resumeBanner" class="resume-banner hidden">
+        <div class="resume-info">
+          <span class="resume-dot"></span>
+          <div>
+            <strong id="resumeTitle">Simulado em andamento</strong>
+            <p id="resumeMeta">Você parou na questão 1 de 30</p>
+          </div>
+        </div>
+        <div class="resume-btns">
+          <button class="btn btn-primary" id="btnResumeExam">Continuar de onde parei</button>
+          <button class="btn btn-ghost" id="btnDiscardExam">Descartar</button>
+        </div>
+      </div>
+
+      <!-- Hero Card: Simulado Oficial -->
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="pill-row">
+            <span class="pill pill-accent">Padrão Prova Oficial</span>
+            <span class="pill">100% Banco Nacional SENATRAN</span>
+            <span class="pill">Sem login / Sem conta Google</span>
+          </div>
+          <h2>Prova Teórica Oficial do DETRAN</h2>
+          <p class="hero-desc">
+            Sorteio equilibrado entre os 4 módulos oficiais do banco nacional, priorizando questões inéditas para você. Ao finalizar, veja a <strong>justificativa detalhada de cada questão que errar</strong>.
+          </p>
+          <div class="exam-specs">
+            <div class="spec-item">
+              <span class="spec-val">30</span>
+              <span class="spec-lbl">Questões</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-val">60 min</span>
+              <span class="spec-lbl">Duração (1 hora)</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-val">70%</span>
+              <span class="spec-lbl">Mín. 21 acertos</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="btnStartOfficial">
+              ▶ Iniciar Simulado Oficial (30 questões)
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-quick-stats" id="homeQuickStats">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <!-- Modos Rápidos Inteligentes -->
+      <h3 class="section-heading">Treinos Direcionados</h3>
+      <div class="modes-grid">
+        <div class="mode-card" id="cardReviewErrors">
+          <div class="mode-header">
+            <span class="mode-icon mode-icon-red">✗</span>
+            <span class="mode-badge" id="badgeErrorCount">0 pendentes</span>
+          </div>
+          <h4>Caderno de Erros</h4>
+          <p>Refaça exclusivamente as questões que você já errou em simulados anteriores até dominá-las.</p>
+          <button class="btn btn-secondary btn-full" id="btnStartErrorReview">Revisar Meus Erros</button>
+        </div>
+
+        <div class="mode-card" id="cardWeakAreas">
+          <div class="mode-header">
+            <span class="mode-icon mode-icon-amber">⚡</span>
+            <span class="mode-badge" id="badgeWeakArea">Automático</span>
+          </div>
+          <h4>Focar Pontos Fracos</h4>
+          <p>Bateria de 15 questões concentrada nas áreas em que seu índice de acerto está mais baixo.</p>
+          <button class="btn btn-secondary btn-full" id="btnStartWeakAreas">Treinar Áreas Fracas</button>
+        </div>
+
+        <div class="mode-card">
+          <div class="mode-header">
+            <span class="mode-icon mode-icon-blue">🚸</span>
+            <span class="mode-badge">227 questões</span>
+          </div>
+          <h4>Desafio Só de Placas</h4>
+          <p>Treine 20 questões com imagens reais do Mosaico Oficial de Sinalização do CONTRAN.</p>
+          <button class="btn btn-secondary btn-full" id="btnStartPlatesQuiz">Treinar Placas</button>
+        </div>
+      </div>
+
+      <!-- Treino Personalizado por Área ou Módulo -->
+      <div class="card custom-card">
+        <div class="custom-header">
+          <div>
+            <h3>Treino Personalizado por Matéria ou Módulo</h3>
+            <p class="muted">Escolha uma área específica do banco oficial para estudar no seu ritmo.</p>
+          </div>
+        </div>
+        <div class="custom-controls">
+          <div class="field">
+            <label for="selCustomFilter">Área ou Módulo</label>
+            <select id="selCustomFilter"></select>
+          </div>
+          <div class="field">
+            <label for="selCustomDifficulty">Dificuldade</label>
+            <select id="selCustomDifficulty">
+              <option value="all">Todas (Misto Oficial)</option>
+              <option value="Fácil">Apenas Fácil</option>
+              <option value="Intermediário">Apenas Intermediário</option>
+              <option value="Difícil">Apenas Difícil</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selCustomCount">Quantidade</label>
+            <select id="selCustomCount">
+              <option value="10">10 questões</option>
+              <option value="15">15 questões</option>
+              <option value="30" selected>30 questões</option>
+              <option value="50">50 questões</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selCustomFeedback">Correção</label>
+            <select id="selCustomFeedback">
+              <option value="end">Ao final (Modo Prova)</option>
+              <option value="instant">Na hora (Modo Estudo)</option>
+            </select>
+          </div>
+          <div class="field field-btn">
+            <button class="btn btn-primary btn-full" id="btnStartCustom">Começar Treino</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EVOLUÇÃO & ÁREAS -->
+    <section id="view-stats" class="view">
+      <div class="section-top">
+        <div>
+          <h2>Evolução &amp; Diagnóstico por Área</h2>
+          <p class="muted">Acompanhe sua curva de evolução rumo aos 70%+ e identifique onde focar.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="statsKpis"></div>
+
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>Histórico de Evolução nos Simulados</h3>
+            <p class="muted">Linha verde tracejada = meta de aprovação do DETRAN (70% / 21 de 30)</p>
+          </div>
+          <div class="chart-filter">
+            <label class="checkbox-lbl">
+              <input type="checkbox" id="chkOnlyOfficialChart" />
+              Mostrar apenas Simulados Oficiais (30q)
+            </label>
+          </div>
+        </div>
+        <div id="evolutionChartBox" class="chart-box"></div>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="text-danger">⚠ Áreas que Você Mais Erra</h3>
+              <p class="muted">Suas prioridades de revisão agora</p>
+            </div>
+          </div>
+          <div id="weakAreasList" class="area-focus-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="text-success">✓ Suas Áreas Mais Fortes</h3>
+              <p class="muted">Temas com melhor taxa de acerto</p>
+            </div>
+          </div>
+          <div id="strongAreasList" class="area-focus-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Desempenho Completo por Matéria (9 Áreas)</h3>
+            <p class="muted">Clique em "Praticar" em qualquer matéria para abrir 15 questões focadas.</p>
+          </div>
+        </div>
+        <div id="allSubareasTable" class="breakdown-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Desempenho nos 4 Módulos Oficiais (SENATRAN)</h3>
+            <p class="muted">Divisão oficial do Banco Nacional de Questões CNH do Brasil</p>
+          </div>
+        </div>
+        <div id="allModulesTable" class="breakdown-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HISTÓRICO & BACKUP -->
+    <section id="view-history" class="view">
+      <div class="section-top">
+        <div>
+          <h2>Histórico de Simulados e Backup</h2>
+          <p class="muted">Todos os seus dados ficam salvos localmente no navegador, sem precisar de conta Google.</p>
+        </div>
+        <div class="backup-actions">
+          <button class="btn btn-secondary" id="btnExportData" title="Baixar arquivo JSON com todo o seu progresso">⬇ Exportar Backup</button>
+          <label class="btn btn-secondary file-btn" title="Restaurar progresso a partir de um arquivo JSON">
+            ⬆ Importar Backup
+            <input type="file" id="inpImportData" accept=".json,application/json" hidden />
+          </label>
+          <button class="btn btn-danger-outline" id="btnResetData">Limpar Dados</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="historyListContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CATÁLOGO DE PLACAS DO MOSAICO (146) -->
+    <section id="view-signs" class="view">
+      <div class="section-top">
+        <div>
+          <h2>Mosaico Oficial de Placas (146 Placas)</h2>
+          <p class="muted">Consulte todas as placas do PDF oficial ou ative o Modo Flashcard para testar sua memória.</p>
+        </div>
+        <label class="toggle-flashcard">
+          <input type="checkbox" id="chkFlashcardSigns" />
+          <span>Modo Flashcard (Ocultar nomes)</span>
+        </label>
+      </div>
+
+      <div class="signs-toolbar card">
+        <input type="search" id="inpSearchSigns" class="search-input" placeholder="Buscar por código (ex: R-6a, A-33a) ou significado (ex: rotatória, parada, escolar)..." />
+        <div class="filter-pills" id="signCatPills">
+          <button class="filter-pill active" data-cat="all">Todas (146)</button>
+          <button class="filter-pill" data-cat="Regulamentação">Regulamentação (57)</button>
+          <button class="filter-pill" data-cat="Advertência">Advertência (73)</button>
+          <button class="filter-pill" data-cat="Indicação">Indicação e Serviços (16)</button>
+        </div>
+      </div>
+
+      <div id="signsGrid" class="signs-grid"></div>
+    </section>
+
+    <!-- VIEW 5: TELA DE PROVA ATIVA -->
+    <section id="view-exam" class="view">
+      <div class="exam-topbar card">
+        <div class="exam-meta-left">
+          <span class="exam-mode-tag" id="examModeLabel">Simulado Oficial</span>
+          <span class="exam-progress-text" id="examProgressText">Questão 1 de 30</span>
+        </div>
+
+        <div class="exam-timer-box" id="examTimerBox">
+          <span class="timer-icon">⏱</span>
+          <span id="examTimerDisplay">60:00</span>
+          <button class="btn-tiny" id="btnPauseTimer" title="Pausar/Retomar cronômetro">⏸</button>
+        </div>
+
+        <div class="exam-meta-right">
+          <button class="btn btn-ghost btn-sm" id="btnExitExam">Sair e Salvar</button>
+          <button class="btn btn-primary btn-sm" id="btnFinishExamTop">Finalizar Prova ✓</button>
+        </div>
+      </div>
+
+      <div class="exam-progress-bar">
+        <div class="exam-progress-fill" id="examProgressBarFill"></div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="question-panel card" id="questionPanel">
+          <div class="q-header-tags">
+            <span class="q-num-badge" id="qCurrentNumberBadge">Questão 01</span>
+            <span class="q-subarea-badge" id="qSubareaBadge">Sinalização</span>
+            <span class="q-diff-badge" id="qDiffBadge">Fácil</span>
+            <button class="flag-btn" id="btnToggleFlag" title="Marcar para revisar antes de finalizar (Atalho: R)">
+              ⚑ Marcar dúvida
+            </button>
+          </div>
+
+          <!-- Área da Placa (se a questão possuir placa) -->
+          <div id="qPlateContainer" class="q-plate-box hidden"></div>
+
+          <h3 class="q-statement" id="qStatementText"></h3>
+
+          <div class="options-list" id="qOptionsList" role="radiogroup" aria-label="Alternativas da questão"></div>
+
+          <!-- Feedback instantâneo (apenas se Modo Estudo na hora estiver ativo) -->
+          <div id="instantFeedbackBox" class="instant-feedback hidden"></div>
+
+          <div class="q-nav-footer">
+            <button class="btn btn-secondary" id="btnPrevQ">← Anterior</button>
+            <span class="kbd-hint">Atalhos: A–D (ou 1–4) • ← / → • R (dúvida)</span>
+            <button class="btn btn-primary" id="btnNextQ">Próxima →</button>
+          </div>
+        </div>
+
+        <aside class="navigator-panel card">
+          <div class="nav-panel-head">
+            <h4>Mapa da Prova</h4>
+            <span id="navAnsweredCount" class="muted">0/30 respondidas</span>
+          </div>
+          <div class="q-grid-map" id="qGridMap"></div>
+          <div class="map-legend">
+            <span><i class="dot dot-ans"></i> Respondida</span>
+            <span><i class="dot dot-flag"></i> Dúvida</span>
+            <span><i class="dot dot-empty"></i> Em branco</span>
+          </div>
+          <button class="btn btn-primary btn-full mt-12" id="btnFinishExamSide">Entregar e Ver Resultado</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 6: RESULTADO E CORREÇÃO DETALHADA -->
+    <section id="view-result" class="view">
+      <div class="result-banner card" id="resultSummaryCard"></div>
+
+      <div class="card result-areas-card" id="resultAreasBreakdown"></div>
+
+      <div class="review-header">
+        <div>
+          <h3>Gabarito Comentado e Justificativa dos Erros</h3>
+          <p class="muted">Cada resposta errada exibe o motivo específico do erro + o comentário oficial da SENATRAN/CTB.</p>
+        </div>
+        <div class="filter-pills" id="reviewFilterPills">
+          <button class="filter-pill active" data-rfilter="wrong" id="pillFilterWrong">Erradas / Em branco (0)</button>
+          <button class="filter-pill" data-rfilter="all" id="pillFilterAll">Todas (30)</button>
+          <button class="filter-pill" data-rfilter="correct" id="pillFilterCorrect">Corretas (0)</button>
+        </div>
+      </div>
+
+      <div id="reviewQuestionsList" class="review-list"></div>
+    </section>
+  </main>
+
+  <!-- Modal simples de confirmação / pausa -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle">Confirmar</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
